@@ -530,3 +530,77 @@
   font-size: 14px;
   color: #ffd166;
 }
+
+
+
+/* ===== Home ===== */
+.home {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding: 70px 40px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  color: #f6e4c1;
+  border-radius: 4px 10px 10px 4px;
+  border-bottom: 2px solid #b8893a;
+  background: linear-gradient(160deg, #7a1930 0%, #2a0a14 55%, #1d4a33 100%);
+  box-shadow: -6px 0 0 rgba(0, 0, 0, 0.25) inset, 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.home h1 {
+  margin: 0 0 12px;
+  font-weight: 800;
+  font-size: clamp(30px, 5vw, 56px);
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #b8893a, #ffe9a8, #d9a84e, #b8893a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  color: #f3efe3;
+  opacity: 0.9;
+}
+/* ===== Navigation buttons ===== */
+.books > nav {
+  flex: 0 0 100%;
+  margin: -30px 0 -20px 0;
+}
+
+.books > nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.books > nav a {
+  display: block;
+  padding: 12px 28px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #f6e4c1;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(217, 168, 78, 0.5);
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.books > nav a:hover {
+  color: #2a1208;
+  background: linear-gradient(135deg, #ffe9a8, #d9a84e);
+  border-color: #d9a84e;
+  box-shadow: 0 0 18px rgba(217, 168, 78, 0.55);
+  transform: translateY(-3px);
+}

@@ -1,11 +1,13 @@
 // import logo from './logo.svg';
 import './App.css';
 import HighRating from "./components/HighRating";
-import AddBood from './components/AddBook';
+import AddBook from './components/AddBook';
 // import Book from './components/Book';
 import BookList from './components/BookList';
 import { useState } from 'react';
 import { useEffect } from 'react';
+import { Routes, Route, Link } from 'react-router-dom';
+import Home from './components/Home';
 
 function App() {
 
@@ -28,7 +30,7 @@ function App() {
 
 
 
- 
+
 
   async function postData() {
 
@@ -39,19 +41,19 @@ function App() {
     });
     const data = await res.json();
     if (data.code > 0) setBook(prev => prev.concat(data));
-    
+
   }
 
   async function Delete(code) {
-  const res = await fetch(`http://localhost:3000/api/books/${code}`, {
-    method: 'DELETE'
-  });
+    const res = await fetch(`http://localhost:3000/api/books/${code}`, {
+      method: 'DELETE'
+    });
 
-  if (res.ok) {
-    setBook(prev => prev.filter(b => b.code !== code));
+    if (res.ok) {
+      setBook(prev => prev.filter(b => b.code !== code));
+    }
   }
-}
-  
+
 
 
   for (let i = 0; i < book.length; i++) {
@@ -65,9 +67,25 @@ function App() {
 
   return (
     <div className="books">
-      <HighRating book={book} Delete={Delete}/>
-      <BookList bookList={book} setBook={setBook} Delete={Delete}/>
-      <AddBood setBook={setBook} newBook={newBook} setNewBook={setNewBook} />
+      {/* <HighRating book={book} Delete={Delete} />
+      <BookList bookList={book} setBook={setBook} Delete={Delete} />
+      <AddBood setBook={setBook} newBook={newBook} setNewBook={setNewBook} /> */}
+      <nav>
+        <ul>
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/BookList">Book</Link></li>
+          <li><Link to="/AddBook">Create Book</Link></li>
+          <li><Link to="/HighRating">High Rating</Link></li>
+        </ul>
+      </nav>
+
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/BookList" element={<BookList bookList={book} setBook={setBook} Delete={Delete} />} />
+        <Route path="/AddBook" element={<AddBook setBook={setBook} newBook={newBook} setNewBook={setNewBook} />} />
+        <Route path="/HighRating" element={<HighRating book={book} Delete={Delete} />} />
+      </Routes>
 
     </div>
   );
